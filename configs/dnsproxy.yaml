@@ -1,0 +1,33 @@
+# AdGuard dnsproxy configuration
+# Verify exact keys against `dnsproxy --help` on the installed release before running benchmarks.
+# Run from the project root so relative cert paths resolve cleanly.
+
+listen-addrs:
+  - "10.10.0.2"
+
+listen-ports:
+  - 53
+
+tls-port:
+  - 853
+
+https-port:
+  - 8443
+
+quic-port:
+  - 853
+
+tls-crt: "certs/resolver.crt"
+tls-key: "certs/resolver.key"
+
+# Keep DoH over HTTP/2 (TCP) rather than HTTP/3 (QUIC) so DoH and DoQ transports remain distinct.
+# Verify negotiated HTTP version in captures/logs during calibration.
+http3: false
+
+# Disable proxy cache so every unique query hits the local dnsmasq backend uniformly.
+cache: false
+
+upstream:
+  - "10.10.0.2:5353"
+
+verbose: true

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+certs/*.key
+certs/*.srl
+certs/*.csr
+captures/**/*.pcap
+captures/**/*.pcapng
+results/raw/*
+!results/raw/.gitkeep
+logs/*
+!logs/.gitkeep
+tmp/
